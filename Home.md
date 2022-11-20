@@ -16,6 +16,7 @@ The quick sort is an approach that involves dividing the array into smaller more
 I started my attempt using a quick sort - the divide and conquer approach is generally pretty fast and so it seemed a good place to begin. 
 
 ## The quick sort algorithm
+
 My quicksort began with an extension function that would allow me to pass the start and end points of the array to the sort function.
 `fun IntArray.quickSort() {`
     `divideAndConquer(this, 0, size-1)`
@@ -24,6 +25,7 @@ Extension functions are a very cool Kotlin offering. They allow you to decorate 
 
 ## Divide and Conquer
 In order to divide and conquer the array, the first thing I needed to do was find an array element to pivot around. For me that initially was the element at the mid-point. It didn’t have to be and, I could have chosen the first or last elements. I later changed the pivot to be a random element, because larger arrays can have many identical values and so if a pivot results in the same section of the array being sorted multiple times, the random pivot gives a chance the results will be different.
+
 `fun divideAndConquer(a: IntArray, start: Int, end: Int) {`
     `val pivot = a[Random.Default.nextInt(end-start) + start]`
 `}`
@@ -31,6 +33,7 @@ In order to divide and conquer the array, the first thing I needed to do was fin
 ## Pivoting the array around the pivot element
 The next thing to do was to move the lower and higher values to the opposite ends of the array. To do this, I planned to move from the start and end of the array towards the centre, until I reached a point where the values had to be swapped.
 As I the intention was to take a functional approach, I used functions to perform the iterations. To avoid a stack overflow, I marked the function with tailrec. If you are unfamiliar with Tailrec, it marks a function as tail-recursive and ironically, enables the compiler to replace the recursion with an iteration.
+
 `tailrec fun advanceLeft(a: IntArray, pivot: Int, left: Int, right: Int ): Int =`
     `if( left < right && pivot > a[left]) {`
         `advanceLeft(a, pivot, left+1, right)`
@@ -44,7 +47,9 @@ As I the intention was to take a functional approach, I used functions to perfor
     `} else {`
         `right`
     `}`
-`I created a function to perform the pivoting. The function calls the advance functions and when they returned it swaps the numbers. The pivot function is also recursive and while we have not reached the centre of the array, it will call itself to continue the sort.`
+`
+I created a function to perform the pivoting. The function calls the advance functions and when they returned it swaps the numbers. The pivot function is also recursive and while we have not reached the centre of the array, it will call itself to continue the sort.
+
 `tailrec fun pivot(a: IntArray, pivot: Int, oldLeft: Int, oldRight: Int): Int {`
     `val left = advanceLeft(a, pivot, oldLeft, oldRight)`
     `val t = a[left]`
@@ -58,6 +63,7 @@ As I the intention was to take a functional approach, I used functions to perfor
 `}`
 
 When the pivot function has finished moving the low and high values to the two sides of the array, it returns the point at which the array is divided. This gives us two arrays, one with the higher numbers and one with the lower numbers. The divide and conquer function, then repeats the pivoting on both halves of the array, by calling itself with the start and end of each half.
+
 `fun divideAndConquer(a: IntArray, start: Int, end: Int) {`
     `val pivot = a[Random.Default.nextInt(end-start) + start]`
     `val pivotPoint = pivot(a, pivot, start, end)`
@@ -70,6 +76,7 @@ This got me thinking, what if I combined the quick sort with an insertion sort? 
 
 ## Divide or sort
 The idea behind divide or sort, was to check whether the elements in the current array block are smaller than a threshold. If they are, then the array chunk will be sorted, otherwise it will be divided and pivoted.
+
 `fun divideOrSort(a: IntArray, start: Int, end: Int, threadThreshold: Int, scope: CoroutineScope?) {`
     `if( end - start > chunkSize) {`
         `divideAndConquer(buff, a, start, end)`
@@ -89,6 +96,7 @@ The idea behind divide or sort, was to check whether the elements in the current
     `}`
 `}`
 I then modified divide and conquer to call the divide or sort function.
+
 `fun divideAndConquer(buff: IntArray, a: IntArray, start: Int, end: Int) {`
     `val pivot = a[Random.Default.nextInt(end-start) + start]`
     `val split = pivot(a, pivot, start, end-1)`
@@ -98,42 +106,44 @@ I then modified divide and conquer to call the divide or sort function.
 `}`
 ## Insertion sort
 While adding the insertion sort it occurred to me that I needed a temporary buffer. Rather than creating one on the fly, I created one when the sort starts. This was then passed down the call stacks. At the sort isn’t multithreaded there was no risk.
-tailrec fun sort(
-    buff: IntArray,
-    a: IntArray,
-    start: Int,
-    end: Int,
-    oldLeft: Int,
-    oldRight: Int,
-    pos: Int,
-    pivot: Int,
-    pivotSwitch: Int,
-    switched: Boolean
 
-) {
-    var left = oldLeft
-    var right = oldRight
-    val element = a[pos]
-    if( element < pivot ) {
-        if( !switched && left > pivotSwitch + right && element > a[left-1] ) {
-            return sort(buff, a, start, end, left, right, pos, element, pivotSwitch, true)
-        }
-        insertIntoArray(a, start, left, element)
-        left++
-    } else {
-        if( !switched && left > pivotSwitch + right && element < buff[0] ) {
-            return sort(buff, a, start, end, left, right, pos, element, pivotSwitch, true)
-        }
-        insertIntoArray(buff, 0, right, element)
-        right++
-    }
-    if( pos < end-1 ) {
-        sort(buff, a, start, end, left, right, pos + 1, pivot, pivotSwitch, switched)
-    } else {
-        copyArray(buff, a, 0, left, right)
-     }
+`tailrec fun sort(`
+    `buff: IntArray,`
+    `a: IntArray,`
+    `start: Int,`
+    `end: Int,`
+    `oldLeft: Int,`
+    `oldRight: Int,`
+    `pos: Int,`
+    `pivot: Int,`
+    `pivotSwitch: Int,`
+    `switched: Boolean`
 
-}
+`) {`
+    `var left = oldLeft`
+    `var right = oldRight`
+    `val element = a[pos]`
+    `if( element < pivot ) {`
+        `if( !switched && left > pivotSwitch + right && element > a[left-1] ) {`
+            `return sort(buff, a, start, end, left, right, pos, element, pivotSwitch, true)`
+        `}`
+        `insertIntoArray(a, start, left, element)`
+        `left++`
+    `} else {`
+        `if( !switched && left > pivotSwitch + right && element < buff[0] ) {`
+            `return sort(buff, a, start, end, left, right, pos, element, pivotSwitch, true)`
+        `}`
+        `insertIntoArray(buff, 0, right, element)`
+        `right++`
+    `}`
+    `if( pos < end-1 ) {`
+        `sort(buff, a, start, end, left, right, pos + 1, pivot, pivotSwitch, switched)`
+    `} else {`
+        `copyArray(buff, a, 0, left, right)`
+     `}`
+
+`}`
+
 ## The results
 The results vary slightly depending on the contents of the array, but generally the performance is comparable to the JDK sort.
 Over 1000  KQ sort took 45553ns, java took 68946ns, difference: 34% faster
@@ -145,6 +155,7 @@ Over 10000000  KQ sort took 1588734140ns, java took 1461060060ns, difference: -9
 ## The next stage
 I was pretty happy with that, but I had one last idea. Kotlin has another very cool offering, coroutines. Coroutines are lightweight virtual threads. They are similar to tasks and a lot like the new JDK threading model Project Loom
 I figured I could use coroutines to parallelise the sort. My idea was to allow a threshold to be supplied that would trigger the sort to be parallelised. 
+
 `fun divideAndConquer(buff: IntArray, a: IntArray, start: Int, end: Int, threadThreshold: Int, scope: CoroutineScope? = null) {`
     `val split = pivot(a, findPivot(a, start, end-1), start, end-1)`
     `if( split == start || split == end) {`
@@ -175,6 +186,7 @@ I figured I could use coroutines to parallelise the sort. My idea was to allow a
         `}`
     `}`
 `}`
+
 ## The final result
 As the array gets bigger, the ability to sort blocks in separate threads gives a marked improvement. It has to be said the tests were performed on my laptop, so different spec machines may yield different results. Still, at around 2.7 times quick than the JDK sort over 10 million records, it was a pleasing outcome.
 Over 1000000 threaded KQ sort took 68608250ns, java took 124744750ns, difference: 45% faster
