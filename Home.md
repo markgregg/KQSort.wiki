@@ -6,16 +6,18 @@ If you’ve familiar with sorting, you will be aware there are a few standard ap
 
 ##Bubble sort
 
-
 In a bubble sort you loop through the elements of the array from 1 to Max-1. In each you run a nested loop (N to Max) in which you compare the current elements to the current element in the outer loop and swap them, if the outer loop element is greater than the inner loop element. The algorithm's performance is O(n2), so it isn’t efficient.
 
 ##Insertion Sort
+
 The primary difference between an insertion and bubble sort is in an insertion sort creates a new list and inserts the array elements into the new list in the correct order. It is typically faster than a bubble sort.
 
 ##Quick Sort
+
 The quick sort is an approach that involves dividing the array into smaller more manageable chucks. It achieves this by picking an element to pivot around and then moving the higher elements to one side of the pivot and all the lower elements to the other. The process is repeated on the two halves, and then on the halves of each of those arrays and so on and so on, until the array is sorted.
 
 #My sort
+
 I started my attempt using a quick sort - the divide and conquer approach is pretty fast and so it seemed a good place to begin. 
 Starting the sort
 
@@ -114,9 +116,13 @@ Finally, to avoid a stack overflow, I will check that we have elements to sort. 
 Pleasingly, the sort is comparable to the JDK sort, although the JDK sort does win on larger arrays. 
 
 Over 1000  KQ sort took 63680ns, java took 73769ns, difference: 14% faster
+
 Over 10000  KQ sort took 1043859ns, java took 805297ns, difference: -30% slower
+
 Over 100000  KQ sort took 10603603ns, java took 11063389ns, difference: 4% faster
+
 Over 1000000  KQ sort took 118214340ns, java took 115771530ns, difference: -2% slower
+
 Over 10000000  KQ sort took 1576546680ns, java took 1419264640ns, difference: -11% slower
 
 ##Can we do better?
@@ -192,4 +198,5 @@ The run parallel function, runs the sort for the two partitions in separate thre
 As expected, the sort easily out performs the JDK sort.
 
 Over 1000000 threaded KQ sort took 74028699ns, java took 115552809ns, difference: 36% faster
+
 Over 10000000 threaded KQ sort took 467783600ns, java took 1482450939ns, difference: 68% faster
