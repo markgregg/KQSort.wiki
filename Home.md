@@ -1,6 +1,5 @@
 #Intro
 This started out as challenge to see if I could write a sort routine comparable to the sort algorithms available in the JDK. As I am currently working with Kotlin, it is the language of choice and I will try to keep the approach functional.
-
 If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not familiar, I have listed a few of the more common approaches below.
 Bubble sort
 In a bubble sort you loop through the elements of the array from 1 to Max-1. In each you run a nested loop (N to Max) in which you compare the current elements to the current element in the outer loop and swap them, if the outer loop element is greater than the inner loop element. The algorithm's performance is O(n2), so it isn’t efficient.
