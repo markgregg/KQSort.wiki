@@ -5,19 +5,15 @@ This started out as challenge to see if I could write a sort routine comparable 
 If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not familiar, I have listed a few of the more common approaches below.
 
 ##Bubble sort
-
 In a bubble sort you loop through the elements of the array from 1 to Max-1. In each you run a nested loop (N to Max) in which you compare the current elements to the current element in the outer loop and swap them, if the outer loop element is greater than the inner loop element. The algorithm's performance is O(n2), so it isn’t efficient.
 
 ##Insertion Sort
-
 The primary difference between an insertion and bubble sort is in an insertion sort creates a new list and inserts the array elements into the new list in the correct order. It is typically faster than a bubble sort.
 
 ##Quick Sort
-
 The quick sort is an approach that involves dividing the array into smaller more manageable chucks. It achieves this by picking an element to pivot around and then moving the higher elements to one side of the pivot and all the lower elements to the other. The process is repeated on the two halves, and then on the halves of each of those arrays and so on and so on, until the array is sorted.
 
 #My sort
-
 I started my attempt using a quick sort - the divide and conquer approach is pretty fast and so it seemed a good place to begin. 
 Starting the sort
 
