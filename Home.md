@@ -25,7 +25,7 @@ To expose my sort, I decided to use an extension function. Extension functions a
 
 `}`
 
-##The quick sort
+## The quick sort
 To perform the quick sort, the first thing I need to do is to partition the array. I don’t have a function at the moment, but I know what the function is going to do, so determining its parameters and return type is not hard. So, for the moment, I will insert a placeholder.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
@@ -35,7 +35,7 @@ To perform the quick sort, the first thing I need to do is to partition the arra
 
 `}`
 
-##The partition function
+## The partition function
 The partition function is the part of the quick sort that is going to do most of the wok. Its job is to determine a pivot value and then to partition the array either side of the pivot.
 
 There are many ways I can write the function, but I am going to loop through the array and move the values equal or lower than the pivot to the start. By taking my pivot from the first element, I can take a short cut and skip checking the first element. I will instead start from the first+1 and check all elements up until and including the last.
@@ -71,7 +71,7 @@ When the loop is complete, all elements higher than the pivot will be above the 
 
 `}`
 
-##Back to the sort function
+## Back to the sort function
 The partition function will return a partition index that provides the dividing point between the two partitions. If you remember it is the location of the pivot, which is now technically sorted. So, to sort the rest of the array, we just need to call the sort function for the two partitions. I am going to ignore the partition index as we know the pivot element is sorted and we don’t need to move it. So, for the lower half, the start will be the original start and the end will be the partition index – 1 (to ignore the pivot). The start for the upper half will be the partition index +1 (to avoid the pivot) and the end will be the original end.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
@@ -87,7 +87,7 @@ The partition function will return a partition index that provides the dividing 
 
 `}`
 
-##To avoid a stack overflow
+## To avoid a stack overflow
 Finally, to avoid a stack overflow, I will check that we have elements to sort. I will do that by confirming start is less the end.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
@@ -108,7 +108,7 @@ Finally, to avoid a stack overflow, I will check that we have elements to sort. 
 
 `}`
 
-##The performance against the JDK sort
+## The performance against the JDK sort
 Pleasingly, the sort is comparable to the JDK sort, although the JDK sort does win on larger arrays. 
 
 Over 1000  KQ sort took 63680ns, java took 73769ns, difference: 14% faster
@@ -190,7 +190,7 @@ The run parallel function, runs the sort for the two partitions in separate thre
 `}`
 
 
-##The final results
+## The final results
 As expected, the sort easily out performs the JDK sort.
 
 Over 1000000 threaded KQ sort took 74028699ns, java took 115552809ns, difference: 36% faster
