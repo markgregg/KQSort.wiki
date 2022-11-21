@@ -19,19 +19,15 @@ Starting the sort
 To expose my sort, I decided to use an extension function. Extension functions are a Kotlin offering that allow you to decorate a class with new functionality. It acts as a rather elegant wrapper and allows me to control how the array will interact with my quick sort.
 
 `fun IntArray.quickSort() {`
-
     `sort(this, 0, size-1)`
-
 `}`
 
 ##The quick sort
 To perform the quick sort, the first thing I need to do is to partition the array. I don’t have a function at the moment, but I know what the function is going to do, so determining its parameters and return type is not hard. So, for the moment, I will insert a placeholder.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
-
     `//partition the array into values lower than the pivot and values higher than the pivot`
     `val partitionIndex = partition(a, start, end)`
-
 `}`
 
 ##The partition function
