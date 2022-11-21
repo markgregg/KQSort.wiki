@@ -108,7 +108,7 @@ Finally, to avoid a stack overflow, I will check that we have elements to sort. 
 
 `}`
 
-## The performance against the JDK sort
+## Performance against the JDK sort
 Pleasingly, the sort is comparable to the JDK sort, although the JDK sort does win on larger arrays. 
 
 Over 1000  KQ sort took 63680ns, java took 73769ns, difference: 14% faster
@@ -121,7 +121,7 @@ Over 1000000  KQ sort took 118214340ns, java took 115771530ns, difference: -2% s
 
 Over 10000000  KQ sort took 1576546680ns, java took 1419264640ns, difference: -11% slower
 
-##Can we do better?
+## Can we do better?
 It is possible to beat the JDK sort. Providing we are on multi core machine, we can sort the partitions in parallel. If you are unaware, Kotlin has a multithreaded offering called coroutines. Coroutines are lightweight virtual threads. They are similar to tasks and a lot like the new JDK threading model in Project Loom
 
 The first thing I am going to do is to create a new extension method that accepts a threshold parameter. This will allow me to determine when the sorting of the array should be parallelised.
