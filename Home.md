@@ -19,15 +19,19 @@ Starting the sort
 To expose my sort, I decided to use an extension function. Extension functions are a Kotlin offering that allow you to decorate a class with new functionality. It acts as a rather elegant wrapper and allows me to control how the array will interact with my quick sort.
 
 `fun IntArray.quickSort() {`
+
     `sort(this, 0, size-1)`
+
 `}`
 
 ##The quick sort
 To perform the quick sort, the first thing I need to do is to partition the array. I don’t have a function at the moment, but I know what the function is going to do, so determining its parameters and return type is not hard. So, for the moment, I will insert a placeholder.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
+
     `//partition the array into values lower than the pivot and values higher than the pivot`
     `val partitionIndex = partition(a, start, end)`
+
 `}`
 
 ##The partition function
@@ -40,48 +44,67 @@ If an element is equal or lower than the pivot, I will increment the partition i
 When the loop is complete, all elements higher than the pivot will be above the partition index and all elements equal or lower will be below. If you remember the pivot is at the start element. Before exiting the function, I will swap the pivot (at the start), with the value at the partition index. The pivot value is now in its final position and can be ignored in future.
 
 `fun partition(a: IntArray, start: Int, end: Int): Int {`
+
     `//set the partition index to the very start of array (or the section we are sorting)`
     `var partitionIndex = start`
+
     `//take the pivot from the start of the array`
     `val pivot = a[start]`
 
     `//loop through the values of the array, I can ignore the first as that is the pivot`
     `for (j in start+1..end) {`
+
         `//if the current element is equal or less than the pivot then swap with the current element`
         `if (a[j] <= pivot) {`
+
             `swap(a, ++partitionIndex, j)`
+
         `}`
+
     `}`
+
     `//move the pivot to the partition index`
     `swap(a, start, partitionIndex)`
+
     `return partitionIndex`
+
 `}`
 
 ##Back to the sort function
 The partition function will return a partition index that provides the dividing point between the two partitions. If you remember it is the location of the pivot, which is now technically sorted. So, to sort the rest of the array, we just need to call the sort function for the two partitions. I am going to ignore the partition index as we know the pivot element is sorted and we don’t need to move it. So, for the lower half, the start will be the original start and the end will be the partition index – 1 (to ignore the pivot). The start for the upper half will be the partition index +1 (to avoid the pivot) and the end will be the original end.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
+
     `//partition the array into values lower than the pivot and values higher than the pivot`
     `val partitionIndex = partition(a, start, end)`
+
     `//repeat the process with the lower partition ignoring the pivot as it has been sorted`
     `sort(a, start, partitionIndex-1)`
+
     `//repeat the process with the upper partition ignoring the pivot as it has been sorted`
     `sort(a, partitionIndex+1, end)`
+
 `}`
 
 ##To avoid a stack overflow
 Finally, to avoid a stack overflow, I will check that we have elements to sort. I will do that by confirming start is less the end.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
+
     `// start and end are the same we have nothing to sort, so stop`
     `if (start < end) {`
+
         `//partition the array into values lower than the pivot and values higher than the pivot`
         `val partitionIndex = partition(a, start, end)`
+
         `//repeat the process with the lower partition ignoring the pivot as it has been sorted`
         `sort(a, start, partitionIndex-1)`
+
         `//repeat the process with the upper partition ignoring the pivot as it has been sorted`
         `sort(a, partitionIndex+1, end)`
+
     `}`
+
 `}`
 
 ##The performance against the JDK sort
@@ -99,43 +122,68 @@ It is possible to beat the JDK sort. Providing we are on multi core machine, we 
 The first thing I am going to do is to create a new extension method that accepts a threshold parameter. This will allow me to determine when the sorting of the array should be parallelised.
 
 `fun IntArray.quickSort(threadThreshold: Int) {`
+
     `sortParallel(this, 0, size-1, threadThreshold)`
+
 `}`
 
 I will then modify the sort function to check if the current section of the array exceeds the threshold. If it does, I will then call a new function to parallelise the sorting.
 
 `fun sortParallel(a: IntArray, start: Int, end: Int, threadThreshold: Int, scope: CoroutineScope? = null) {`
+
     `if (start < end) {`
+
         `val partitionIndex = partition(a, start, end)`
+
         `//check if a parallel threshold has been supplied and if the threshold has been exceeded`
         `if( threadThreshold > 0 && end - start > threadThreshold ) {`
+
             `//Check if the array has already split the array`
             `if( scope == null ) {`
+
                 `//if so run blocking`
                 `runBlocking {`
+
                     `runParallel(a, start, partitionIndex, end, threadThreshold, this)`
+
                 `}`
+
             `} else {`
+
                 `//otherwise run in the same scope`
                 `scope.launch { runParallel(a, start, partitionIndex, end, threadThreshold, scope) }`
+
             `}`
+
         `} else {`
+
             `sortParallel(a, start, partitionIndex-1, threadThreshold)`
             `sortParallel(a, partitionIndex+1, end, threadThreshold)`
+
         `}`
+
     `}`
+
 `}`
 
 The run parallel function, runs the sort for the two partitions in separate threads.
 
 `suspend fun runParallel(a: IntArray, start: Int, partitionIndex: Int, end: Int, threadThreshold: Int, scope: CoroutineScope? = null) = coroutineScope {`
+
     `launch(Dispatchers.Default) {`
+
         `sortParallel(a, start, partitionIndex-1, threadThreshold, scope)`
+
     `}`
+
     `launch(Dispatchers.Default) {`
+
         `sortParallel(a, partitionIndex+1, end, threadThreshold, scope)`
+
     `}`
+
 `}`
+
 
 ##The final results
 As expected, the sort easily out performs the JDK sort.
