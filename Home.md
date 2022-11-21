@@ -1,6 +1,6 @@
 # Intro
 
-This started out as challenge to see if I could write a sort routine comparable to the sort algorithms available in the JDK. As I am currently working with Kotlin, it is the language of choice, and I will try to keep the approach functional.
+This started out as challenge to see if I could write a sort routine comparable to the sort algorithms available in the JDK. As I am currently working with Kotlin, I will use it to write the sort.
 
 If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not familiar, I have listed a few of the more common approaches below.
 
