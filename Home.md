@@ -44,11 +44,14 @@ fun insertionSort(a: IntArray) {
 ## Quick Sort
 The quick sort is an approach that involves dividing the array into smaller more manageable chucks. It achieves this by picking an element to pivot around and then moving the higher elements to one side of the pivot and the lower elements to the other. The process is repeated on the two halves of the array, and so on and so on, until the array is sorted.
 
-# My sort
-I started my attempt using a quick sort - the divide and conquer approach is pretty fast and so it seemed a good place to begin. 
-Starting the sort
+I will cover the quick sort in more detail below
 
-To expose my sort, I decided to use an extension function. Extension functions are a Kotlin offering that allow you to decorate a class with new functionality. It acts as a rather elegant wrapper and allows me to control how the array will interact with my quick sort.
+## The place to begin
+The quick sort is a good place to start the attempt from. The divide and conquer approach is fast and should give me a chance of achieving my goal.
+
+## The sort
+To expose my sort, I decided to use an extension function. Extension functions are an offering from Kotlin that allows you to decorate a class with new functionality. It acts as a rather elegant wrapper and allows me to control how the array will interact with my quick sort.
+
 
 `fun IntArray.quickSort() {`
 
