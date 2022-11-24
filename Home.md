@@ -46,11 +46,13 @@ The quick sort is an approach that involves dividing the array into smaller more
 
 I will cover the quick sort in more detail below
 
-## The place to begin
-The quick sort is a good place to start the attempt to match the performance of the JDK algorithm. The divide and conquer approach is fast and should give me a chance of achieving my goal.
+#Where to start
 
-## The sort
-To expose my sort, I decided to use an extension function. Extension functions are an offering from Kotlin that allows you to decorate a class with new functionality. It acts as a rather elegant wrapper and allows me to control how the array will interact with my quick sort.
+I figured the best place to start an attempt to match the performance of the JDK sort algorithm is with a quick sort. Based on my own experience with sorting, quick sorts usually give very good results.
+
+##The quick sort implementation
+
+To expose the sort, I decided to use an extension function. Extension functions are an offering from Kotlin that allow you to decorate a class with new functionality. It acts as a rather elegant wrapper and allows me to expose a slick interface and have full access to the array.
 
 
 `fun IntArray.quickSort() {`
@@ -60,7 +62,7 @@ To expose my sort, I decided to use an extension function. Extension functions a
 `}`
 
 ## The quick sort
-To perform the quick sort, the first thing I need to do is to partition the array. I don’t have a function at the moment, but I know what the function is going to do, so determining its parameters and return type is not hard. So, for the moment, I will insert a placeholder.
+To perform the quick sort, the first thing I need to do is to partition the array. I don’t have a partition function at the moment, but I know the function’s contact, so inserting a placeholder isn’t hard.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
 
@@ -70,13 +72,10 @@ To perform the quick sort, the first thing I need to do is to partition the arra
 `}`
 
 ## The partition function
-The partition function is the part of the quick sort that is going to do most of the wok. Its job is to determine a pivot value and then to partition the array either side of the pivot.
-
-There are many ways I can write the function, but I am going to loop through the array and move the values equal or lower than the pivot to the start. By taking my pivot from the first element, I can take a short cut and skip checking the first element. I will instead start from the first+1 and check all elements up until and including the last.
-
-If an element is equal or lower than the pivot, I will increment the partition index (initially it is set to the pivot element) and then swap the element that is currently at the partition index with the one I am currently checking.
-
-When the loop is complete, all elements higher than the pivot will be above the partition index and all elements equal or lower will be below. If you remember the pivot is at the start element. Before exiting the function, I will swap the pivot (at the start), with the value at the partition index. The pivot value is now in its final position and can be ignored in future.
+The partition function is the part of the quick sort that does most of the wok. Its job is to determine the value to pivot around and then to partition the array either side of the pivot.
+There are several ways I can approach the function, but I am going to loop through the array and move the values equal or lower than the pivot to the start. By taking my pivot from the first element, I can skip checking the first element. I will instead start from the second and check all elements up to and including the last. 
+If an element is equal or lower than the pivot, I will increment the partition index (initially it is set to the pivot element) and then swap the element current at the partition index with the element I am comparing against.
+When the loop is complete, all elements higher than the pivot will be above the partition index and all elements equal or lower will be below. Just to remind you, the pivot was the element at the start. Before exiting the function, I will swap the pivot (from the start), with the value at the current partition index and then I will return the partition index. Note, the pivot value is now in its final position and can be ignored in future.
 
 `fun partition(a: IntArray, start: Int, end: Int): Int {`
 
