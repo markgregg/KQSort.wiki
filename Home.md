@@ -7,7 +7,7 @@ If you’ve familiar with sorting, you will be aware there are a few standard ap
 
 A bubble sort involves looping through the elements of the array from 1 to Max-1. For each element a nested loop is performed (N to Max) in which the current elements is compared to the elements in the inner loop. If any are lower, then they are swapped. The algorithm's performance is O(n2), so it isn’t efficient.
 
-`//Bubble sort
+`
 fun bubbleSort(a: IntArray) {
 
     var t: Int? = 0
@@ -21,10 +21,25 @@ fun bubbleSort(a: IntArray) {
             }
         }
     }
-}`
+}
+`
 
 ## Insertion Sort
 The primary difference between an insertion and bubble sort is in an insertion sort creates a new list and inserts the array elements into the new list in the correct order. It is typically faster than a bubble sort.
+
+`
+fun insertionSort(a: IntArray) {`
+    `for (idx in 1 until a.size){`
+        `val comp = a[idx]`
+        `var compIdx = idx`
+        `while(compIdx > 0 && a[compIdx - 1] > comp) {`
+            `a[compIdx] = a[compIdx - 1]`
+            `compIdx--`
+        `}`
+        `a[compIdx] = comp`
+    `}`
+`}
+`
 
 ## Quick Sort
 The quick sort is an approach that involves dividing the array into smaller more manageable chucks. It achieves this by picking an element to pivot around and then moving the higher elements to one side of the pivot and all the lower elements to the other. The process is repeated on the two halves, and then on the halves of each of those arrays and so on and so on, until the array is sorted.
