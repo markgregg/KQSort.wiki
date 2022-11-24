@@ -47,7 +47,7 @@ The quick sort is an approach that involves dividing the array into smaller more
 I will cover the quick sort in more detail below
 
 ## The place to begin
-The quick sort is a good place to start the attempt from. The divide and conquer approach is fast and should give me a chance of achieving my goal.
+The quick sort is a good place to start the attempt to match the performance of the JDK algorithm. The divide and conquer approach is fast and should give me a chance of achieving my goal.
 
 ## The sort
 To expose my sort, I decided to use an extension function. Extension functions are an offering from Kotlin that allows you to decorate a class with new functionality. It acts as a rather elegant wrapper and allows me to control how the array will interact with my quick sort.
