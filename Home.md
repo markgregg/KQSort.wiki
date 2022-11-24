@@ -46,11 +46,11 @@ The quick sort is an approach that involves dividing the array into smaller more
 
 I will cover the quick sort in more detail below
 
-#Where to start
+## Where to start
 
 I figured the best place to start an attempt to match the performance of the JDK sort algorithm is with a quick sort. Based on my own experience with sorting, quick sorts usually give very good results.
 
-##The quick sort implementation
+## The quick sort implementation
 
 To expose the sort, I decided to use an extension function. Extension functions are an offering from Kotlin that allow you to decorate a class with new functionality. It acts as a rather elegant wrapper and allows me to expose a slick interface and have full access to the array.
 
@@ -73,8 +73,11 @@ To perform the quick sort, the first thing I need to do is to partition the arra
 
 ## The partition function
 The partition function is the part of the quick sort that does most of the wok. Its job is to determine the value to pivot around and then to partition the array either side of the pivot.
+
 There are several ways I can approach the function, but I am going to loop through the array and move the values equal or lower than the pivot to the start. By taking my pivot from the first element, I can skip checking the first element. I will instead start from the second and check all elements up to and including the last. 
+
 If an element is equal or lower than the pivot, I will increment the partition index (initially it is set to the pivot element) and then swap the element current at the partition index with the element I am comparing against.
+
 When the loop is complete, all elements higher than the pivot will be above the partition index and all elements equal or lower will be below. Just to remind you, the pivot was the element at the start. Before exiting the function, I will swap the pivot (from the start), with the value at the current partition index and then I will return the partition index. Note, the pivot value is now in its final position and can be ignored in future.
 
 `fun partition(a: IntArray, start: Int, end: Int): Int {`
@@ -105,7 +108,7 @@ When the loop is complete, all elements higher than the pivot will be above the 
 `}`
 
 ## Back to the sort function
-The partition function will return a partition index that provides the dividing point between the two partitions. If you remember it is the location of the pivot, which is now technically sorted. So, to sort the rest of the array, we just need to call the sort function for the two partitions. I am going to ignore the partition index as we know the pivot element is sorted and we don’t need to move it. So, for the lower half, the start will be the original start and the end will be the partition index – 1 (to ignore the pivot). The start for the upper half will be the partition index +1 (to avoid the pivot) and the end will be the original end.
+The partition function will return the partition index, which is the dividing point between the two partitions. If you remember, it is also the location of the pivot, which is now in its final position. So, to sort the rest of the array, we just need to call the sort function for the two partitions, minus the partition index. So, for the lower half, the start will be the original start and the end will be the partition index – 1 (to ignore the pivot). The start for the upper half will be the partition index +1 (to avoid the pivot) and the end will be the original end.
 
 `fun sort(a: IntArray, start: Int, end: Int) {`
 
@@ -142,7 +145,7 @@ Finally, to avoid a stack overflow, I will check that we have elements to sort. 
 `}`
 
 ## Performance against the JDK sort
-Pleasingly, the sort is comparable to the JDK sort, although the JDK sort does win on larger arrays. 
+Pleasingly, the sort performance is comparable to the JDK sort, although the JDK sort wins on larger arrays. 
 
 Over 1000  KQ sort took 63680ns, java took 73769ns, difference: 14% faster
 
@@ -154,10 +157,11 @@ Over 1000000  KQ sort took 118214340ns, java took 115771530ns, difference: -2% s
 
 Over 10000000  KQ sort took 1576546680ns, java took 1419264640ns, difference: -11% slower
 
-## Can we do better?
-It is possible to beat the JDK sort. Providing we are on multi core machine, we can sort the partitions in parallel. If you are unaware, Kotlin has a multithreaded offering called coroutines. Coroutines are lightweight virtual threads. They are similar to tasks and a lot like the new JDK threading model in Project Loom
+## Can I do better?
+It is possible to beat the JDK sort. Providing we are on multi core machine, we can sort the partitions in parallel. If you are unaware, Kotlin has a multithreaded offering called coroutines. Coroutines are lightweight virtual threads. In the java world the closest thing is either tasks or Project Loom
 
-The first thing I am going to do is to create a new extension method that accepts a threshold parameter. This will allow me to determine when the sorting of the array should be parallelised.
+The first thing I am going to do is to create a new extension method that accepts a threshold parameter. This will allow me to control at what point the sorting of the array should be parallelised.
+
 
 `fun IntArray.quickSort(threadThreshold: Int) {`
 
@@ -204,7 +208,7 @@ I will then modify the sort function to check if the current section of the arra
 
 `}`
 
-The run parallel function, runs the sort for the two partitions in separate threads.
+The run parallel function runs the sort for the two partitions in separate threads.
 
 `suspend fun runParallel(a: IntArray, start: Int, partitionIndex: Int, end: Int, threadThreshold: Int, scope: CoroutineScope? = null) = coroutineScope {`
 
@@ -224,7 +228,7 @@ The run parallel function, runs the sort for the two partitions in separate thre
 
 
 ## The final results
-As expected, the sort easily out performs the JDK sort.
+I kind of expected it would be better and am pleased with the results.
 
 Over 1000000 threaded KQ sort took 74028699ns, java took 115552809ns, difference: 36% faster
 
