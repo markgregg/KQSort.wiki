@@ -29,6 +29,7 @@ The primary difference between an insertion and bubble sort is in an insertion s
 
 `
 fun insertionSort(a: IntArray) {`
+
     `for (idx in 1 until a.size){`
         `val comp = a[idx]`
         `var compIdx = idx`
