@@ -1,11 +1,37 @@
-# Intro
+# An attempt to write sort faster than the JDK
 
-This started out as challenge to see if I could write a sort routine comparable to the sort algorithms available in the JDK. As I am currently working with Kotlin, I will use it to write the sort.
-
-If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not familiar, I have listed a few of the more common approaches below.
+This started out as challenge to see if I could write a sort routine faster than the sort algorithm available in the JDK. As I am currently working with Kotlin, so that was the language of choice.
+If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not familiar, I have listed a few of the common approaches below.
 
 ## Bubble sort
-In a bubble sort you loop through the elements of the array from 1 to Max-1. In each you run a nested loop (N to Max) in which you compare the current elements to the current element in the outer loop and swap them, if the outer loop element is greater than the inner loop element. The algorithm's performance is O(n2), so it isn’t efficient.
+
+A bubble sort involves looping through the elements of the array from 1 to Max-1. For each element a nested loop is performed (N to Max) in which the current elements is compared to the elements in the inner loop. If any are lower, then they are swapped. The algorithm's performance is O(n2), so it isn’t efficient.
+
+`fun bubbleSort(a: IntArray) {
+
+    var t: Int? = 0
+
+    while(t != null){
+
+        t = null
+
+        for(i in 0 until a.size-1){
+
+            if(a[i] > a[i+1]){
+
+                t = a[i]
+
+                a[i] = a[i+1]
+
+                a[i + 1] = t
+
+            }
+
+        }
+
+    }
+
+}`
 
 ## Insertion Sort
 The primary difference between an insertion and bubble sort is in an insertion sort creates a new list and inserts the array elements into the new list in the correct order. It is typically faster than a bubble sort.
