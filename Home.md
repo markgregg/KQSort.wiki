@@ -3,7 +3,7 @@
 I started this challenge to see if I could write a sort routine faster than the sort algorithm available in the JDK. As I am currently working with Kotlin, that was my language of choice.
 
 ## Common sort routines
-If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not familiar, I have listed a few of the common approaches below.
+If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not, I have listed a few of the common approaches below.
 
 ## Bubble sort
 A bubble sort involves looping through the elements of the array from 1 to Max-1. For each element a nested loop is performed (N to Max) in which the current elements is compared to the elements in the inner loop. If any are lower, then they are swapped. The algorithm's performance is O(n2), so it isn’t efficient.
