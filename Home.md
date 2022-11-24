@@ -4,7 +4,6 @@ This started out as challenge to see if I could write a sort routine faster than
 If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not familiar, I have listed a few of the common approaches below.
 
 ## Bubble sort
-
 A bubble sort involves looping through the elements of the array from 1 to Max-1. For each element a nested loop is performed (N to Max) in which the current elements is compared to the elements in the inner loop. If any are lower, then they are swapped. The algorithm's performance is O(n2), so it isn’t efficient.
 
 `
@@ -43,7 +42,7 @@ fun insertionSort(a: IntArray) {
 `
 
 ## Quick Sort
-The quick sort is an approach that involves dividing the array into smaller more manageable chucks. It achieves this by picking an element to pivot around and then moving the higher elements to one side of the pivot and all the lower elements to the other. The process is repeated on the two halves, and then on the halves of each of those arrays and so on and so on, until the array is sorted.
+The quick sort is an approach that involves dividing the array into smaller more manageable chucks. It achieves this by picking an element to pivot around and then moving the higher elements to one side of the pivot and the lower elements to the other. The process is repeated on the two halves of the array, and so on and so on, until the array is sorted.
 
 # My sort
 I started my attempt using a quick sort - the divide and conquer approach is pretty fast and so it seemed a good place to begin. 
