@@ -1,6 +1,7 @@
 # An attempt to write sort faster than the JDK
 
-This started out as challenge to see if I could write a sort routine faster than the sort algorithm available in the JDK. As I am currently working with Kotlin, so that was the language of choice.
+I started this challenge to see if I could write a sort routine faster than the sort algorithm available in the JDK. As I am currently working with Kotlin, that was my language of choice.
+
 If you’ve familiar with sorting, you will be aware there are a few standard approaches. If you are not familiar, I have listed a few of the common approaches below.
 
 ## Bubble sort
