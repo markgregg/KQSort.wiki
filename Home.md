@@ -25,21 +25,21 @@ fun bubbleSort(a: IntArray) {
 `
 
 ## Insertion Sort
-The primary difference between an insertion and bubble sort is in an insertion sort creates a new list and inserts the array elements into the new list in the correct order. It is typically faster than a bubble sort.
+This insertion sort splits an array in two. One side for the sorted elements and the other for the un-sorted. The sorted side starts with one element and the sort loops from the other side inserting the elements into the correct positions.
 
 `
-fun insertionSort(a: IntArray) {`
+fun insertionSort(a: IntArray) {
 
-    `for (idx in 1 until a.size){`
-        `val comp = a[idx]`
-        `var compIdx = idx`
-        `while(compIdx > 0 && a[compIdx - 1] > comp) {`
-            `a[compIdx] = a[compIdx - 1]`
-            `compIdx--`
-        `}`
-        `a[compIdx] = comp`
-    `}`
-`}
+    for (idx in 1 until a.size){
+        val comp = a[idx]
+        var compIdx = idx
+        while(compIdx > 0 && a[compIdx - 1] > comp) {
+            a[compIdx] = a[compIdx - 1]
+            compIdx--
+        }
+        a[compIdx] = comp
+    }
+}
 `
 
 ## Quick Sort
