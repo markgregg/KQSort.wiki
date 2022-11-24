@@ -8,6 +8,7 @@ If you’ve familiar with sorting, you will be aware there are a few standard ap
 A bubble sort involves looping through the elements of the array from 1 to Max-1. For each element a nested loop is performed (N to Max) in which the current elements is compared to the elements in the inner loop. If any are lower, then they are swapped. The algorithm's performance is O(n2), so it isn’t efficient.
 
 `fun bubbleSort(a: IntArray) {
+
     var t: Int? = 0
     while(t != null){
         t = null
