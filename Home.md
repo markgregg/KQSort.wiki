@@ -9,6 +9,7 @@ A bubble sort involves looping through the elements of the array from 1 to Max-1
 
 `
 fun bubbleSort(a: IntArray) { 
+
     var t: Int? = 0
     while(t != null){
         t = null
